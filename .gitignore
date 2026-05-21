@@ -1,0 +1,85 @@
+# mashgiach-os .gitignore
+# started this at like 11pm, now it's 2am and i'm still cleaning up after the demo
+# TODO: ask Rivka to double-check the rabbi_override section before we go to prod
+
+# --- python / node garbage ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+node_modules/
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# --- env secrets (DO NOT COMMIT. seriously. i mean it this time.) ---
+.env
+.env.local
+.env.*.local
+.env.production
+secrets.yaml
+config/local_keys.json
+
+# the real one, not the sample
+rabbinic_override.key
+rabbinic_override_PROD.key
+# TODO: move these to vault, blocked since Feb 3 (#CR-2291)
+*.pem
+*.p12
+
+# --- audit cache dumps ---
+# these get huge, no reason to track them
+audit_cache/
+.audit_dump_*
+cache/kosher_status/
+logs/mashgiach_audit_*.log
+*.audit.bin
+dump_*.json
+
+# coverage / test artifacts
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+*.lcov
+
+# --- IDE junk ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# local rabbinic config overrides — definitely should not be in git
+# Shlomo committed his local override last week and broke staging, NEVER AGAIN
+local_override/
+*.rabbi_local
+mashgiach_local.conf
+inspector_local_profile.json
+
+# compiled supervision reports (generated, not source)
+reports/generated/
+*.supervision_report.pdf
+
+# database
+*.sqlite
+*.sqlite3
+db_local/
+
+# docker local overrides
+docker-compose.override.yml
+
+# 这个不能传 — local hardware dongle calibration data
+dongle_calibration/
+*.calib
+
+# temp stuff i leave everywhere
+tmp/
+scratch/
+*.tmp
+*.bak
+nohup.out
